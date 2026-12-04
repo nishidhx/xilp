@@ -15,7 +15,7 @@ export const OSS_Section = () => {
       </h1>
 
       {
-        opensourcecontri.map((contribution, index) => (
+        opensourcecontri.slice(0, 3).map((contribution, index) => (
             <OSSContainer key={index} contribution={contribution} animationDelay={`${(0.05 + index * 0.1).toFixed(2)}s`}/>
         ))
       }
