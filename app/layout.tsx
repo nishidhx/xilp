@@ -52,13 +52,21 @@ export const metadata: Metadata = {
     "qibits",
     "Quebits IT services"
   ],
-  authors: [{ name: "Nishidh Singh", url: "https://github.com/nishidhx" }],
+  authors: [{ 
+    name: "Nishidh Singh", 
+    url: "https://github.com/nishidhx",
+    email: "xnishidh.codes@gmail.com",
+    linkedin: "nishidh0singh04",
+    twitter: "xnishidh",
+    github: "nishidhx",
+    medium: "Nishidh Singh"
+  }],
   openGraph: {
     title: "xNishidh - Engineer",
     description:
-      "Portfolio of Nishidh Singh aka Nihit – Engineer, open-source contributor, and hackathon enthusiast.",
+      "Portfolio of Nishidh Singh aka xnishidh – Engineer, open-source contributor, and hackathon enthusiast.",
     url: siteUrl.toString(),
-    siteName: "Nishidh's Portfolio",
+    siteName: "Nishidh's - Engineer",
     images: [
       {
         url: "https://raw.githubusercontent.com/nishidhx/xilp/refs/heads/master/public/opengraph/xnishidh.png",
