@@ -13,9 +13,9 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { siteUrl } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Nishidh Singh | Full Stack Developer",
+  title: "Nishidh Singh | NumPy Contributor & Software Engineer",
   description:
-    "Hey, I'm Nishidh Singh – Engineer who loves to create superb things.",
+    "Nishidh Singh (xnishidh) is a software engineer and open-source contributor. His work includes a merged NumPy documentation fix and Aurenith EMS.",
   keywords: [
     "aurenith",
     "aurenith.team",
@@ -50,29 +50,37 @@ export const metadata: Metadata = {
     "devrel labs",
     "Devrel labs nihit",
     "qibits",
-    "Quebits IT services"
+    "Quebits IT services",
+    "Nishidh Singh NumPy contributor",
+    "NumPy contributor",
+    "Aurenith EMS",
+    "open source contributor",
+    "software engineer",
+    "Python",
   ],
-  authors: [{ 
-    name: "Nishidh Singh", 
+  authors: [{
+    name: "Nishidh Singh",
     url: "https://github.com/nishidhx",
     email: "xnishidh.codes@gmail.com",
     linkedin: "nishidh0singh04",
     twitter: "xnishidh",
     github: "nishidhx",
-    medium: "Nishidh Singh"
+    medium: "Nishidh Singh",
   }],
+  creator: "Nishidh Singh",
+  publisher: "Nishidh Singh",
   openGraph: {
-    title: "xNishidh - Engineer",
+    title: "Nishidh Singh | NumPy Contributor & Software Engineer",
     description:
-      "Portfolio of Nishidh Singh aka xnishidh – Engineer, open-source contributor, and hackathon enthusiast.",
+      "Nishidh Singh (xnishidh) is a software engineer and open-source contributor. Explore his merged NumPy contribution and Aurenith EMS project.",
     url: siteUrl.toString(),
-    siteName: "Nishidh's - Engineer",
+    siteName: "Nishidh Singh",
     images: [
       {
-        url: "https://raw.githubusercontent.com/nishidhx/xilp/refs/heads/master/public/opengraph/xnishidh.png",
+        url: "/opengraph/xnishidh.png",
         width: 1200,
         height: 630,
-        alt: "Nishidh Singh Portfolio Preview",
+        alt: "Nishidh Singh - software engineer and open-source contributor",
       },
     ],
     locale: "en_US",
@@ -80,16 +88,11 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nishidh Singh | Full Stack Developer",
+    title: "Nishidh Singh | NumPy Contributor & Software Engineer",
     description:
-      "Hey, I'm Nishidh – Engineer working with React, Next.js, Django, and Node.js.",
+      "Software engineer and open-source contributor. See Nishidh Singh's merged NumPy contribution and Aurenith EMS project.",
     site: "@xnishidh",
-    images: [{
-      url: "https://raw.githubusercontent.com/nishidhx/xilp/refs/heads/master/public/opengraph/xnishidh.png",
-      width: 1200,
-      height: 630,
-      alt: "Nishidh Singh Portfolio Preview",
-    }],
+    images: ["/opengraph/xnishidh.png"],
   },
   icons: {
     icon: "https://raw.githubusercontent.com/nishidhx/xilp/refs/heads/master/public/nishidh.png",
@@ -98,6 +101,15 @@ export const metadata: Metadata = {
   metadataBase: siteUrl,
   alternates: {
     canonical: siteUrl.toString(),
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+    },
   },
 };
 

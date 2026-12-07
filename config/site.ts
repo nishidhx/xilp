@@ -1,1 +1,1 @@
-export const siteUrl = new URL("https://nishidhx.github.io/xilp/");
+export const siteUrl = new URL("https://xnishidh.in/");
