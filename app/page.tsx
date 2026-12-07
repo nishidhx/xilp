@@ -11,8 +11,18 @@ const personJsonLd = {
   name: "Nishidh Singh",
   alternateName: "xnishidh",
   url: siteUrl.toString(),
+  authors: [{
+    name: "Nishidh Singh",
+    url: "https://github.com/nishidhx",
+    email: "xnishidh.codes@gmail.com",
+    linkedin: "nishidh0singh04",
+    twitter: "xnishidh",
+    github: "nishidhx",
+    medium: "Nishidh Singh",
+  }],
   image:
     "https://res.cloudinary.com/ddyqtrozr/image/upload/v1795612134/cropped_circle_image_zjtcfb.png",
+  email: "xnishidh.codes@gmail.com",
   jobTitle: "Software Engineer",
   description:
     "Nishidh Singh is a software engineer and open-source contributor whose work includes a merged NumPy documentation fix and Aurenith EMS.",
@@ -34,17 +44,17 @@ const personJsonLd = {
 export default function Home() {
   return (
     <div className="min-h-screen mx-auto max-w-2xl pt-10 scroll-smooth">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-        <Hero />
-        <Experience />
-        <OSS_Section />
-        <Blogs/>
-        <ProjectSection/>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <Hero />
+      <Experience />
+      <OSS_Section />
+      <Blogs />
+      <ProjectSection />
     </div>
   );
 }
