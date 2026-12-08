@@ -29,7 +29,7 @@ export const projects = [
     description:
       "A modern social platform where Ships represent connections, Voyages represent conversations, and Harbors represent communities.",
     date: "2026-07",
-    image: "https://raw.githubusercontent.com/nishidhx/xilp/refs/heads/master/public/images/navium.jpg",
+    image: "https://res.cloudinary.com/ddyqtrozr/image/upload/v1796764365/Group_7_czuwpo.webp",
     github: "https://github.com/nishidhx/navium_clt",
     demo: "",
     building: true,
@@ -105,15 +105,15 @@ export const projects = [
 
 
 export const ossContributions: OSSContainerProps[] = [
- {
-  pullRequestLink: "https://github.com/sliced-potato/BLT/pull/248",
-  IssueId: "#263",
-  domain: ["Python", "Formatting", "Testing"],
-  organization: "OWASP BLT",
-  date: "2026-10-05",
-  Issue: "Contributor table header misaligned with usernames shorter than 4 characters.",
-  solution: "Adjusted user_width to account for the 'User' header and added a test to verify column alignment. All tests pass."
-},
+  {
+    pullRequestLink: "https://github.com/sliced-potato/BLT/pull/248",
+    IssueId: "#263",
+    domain: ["Python", "Formatting", "Testing"],
+    organization: "OWASP BLT",
+    date: "2026-10-05",
+    Issue: "Contributor table header misaligned with usernames shorter than 4 characters.",
+    solution: "Adjusted user_width to account for the 'User' header and added a test to verify column alignment. All tests pass."
+  },
   {
     pullRequestLink: "https://github.com/numpy/numpy/pull/31626",
     IssueId: "#31625",
