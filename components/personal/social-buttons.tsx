@@ -10,7 +10,7 @@ export const Socials = ({
   className?: string
 }) => {
   return (
-    <div className={cn("flex flex-row justify-center sm:justify-stretch gap-2 text-[#909092]/50 mt-4 sm:mt-4", className)}>
+    <div className={cn("flex flex-row justify-center sm:justify-stretch gap-2 text-[#909092]/50 mt-4 sm:mt-4  ", className)}>
       {icons?.map((icon, idx) => (
         <Tooltip key={idx}>
           <TooltipTrigger asChild>
