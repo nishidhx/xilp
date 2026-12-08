@@ -40,7 +40,7 @@ export const projects = [
     description:
       "Desktop employee monitoring system built with Electron, Next.js, and Node.js featuring screenshots, productivity tracking, and licensing.",
     date: "2026-03",
-    image: "https://raw.githubusercontent.com/nishidhx/xilp/refs/heads/master/public/images/ems.png",
+    image: "https://res.cloudinary.com/ddyqtrozr/image/upload/v1796765692/Screenshot_2026-12-09_at_3.04.40_AM_oubzqk.png",
     github: "https://github.com/nishidhx",
     demo: "",
     building: true,
