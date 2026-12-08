@@ -11,6 +11,7 @@ import { Footer } from "@/components/landing/footer";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { siteUrl } from "@/config/site";
+import { DashedGridBackground } from "@/components/common/dashed-grid-background";
 
 export const metadata: Metadata = {
   title: "Nishidh Singh | NumPy Contributor & Software Engineer",
@@ -96,12 +97,13 @@ export default function RootLayout({
         <TooltipProvider>
           <ThemeProvider>
             <ReactLenis root>
-              <div className="min-h-screen flex flex-col">
-                <header>
+              <div className="relative min-h-screen flex flex-col">
+                <DashedGridBackground />
+                <header className="relative z-50">
                   <Navigation />
                 </header>
 
-                <main className="flex-1 light:bg-white">{children}</main>
+                <main className="relative z-10 flex-1">{children}</main>
 
                 <Footer />
               </div>

@@ -1,29 +1,89 @@
 "use client";
-import { Clip } from "@/icons/copy-icon";
-import { Tick } from "@/icons/tick-icon";
+import { contactLinks } from "@/config/site";
+import { CalendarDays, Mail } from "lucide-react";
+import { Caveat } from "next/font/google";
 import Image from "next/image";
-import { useState } from "react";
-import { Notification } from "./notification";
+import { useEffect, useState } from "react";
 import { Spotify } from "../personal/spotify";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../[ui]/tooltip";
 import { Socials } from "../personal/social-buttons";
 import { Container } from "./container";
 
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+});
+
+const ROLES = [
+  "Full Stack Engineer",
+  "Open Source Contributor",
+  "ML Engineer",
+  "Mathematics Enthusiast",
+  "Freelancer",
+] as const;
 
 export const Hero = () => {
-  const [clicked, setClicked] = useState(false);
+  const [{ activeIndex, prevIndex }, setRoleState] = useState<{
+    activeIndex: number;
+    prevIndex: number | null;
+  }>({ activeIndex: 0, prevIndex: null });
 
-  const handleClipBoard = () => {
-    navigator.clipboard.writeText("xnishidh@gmail.com");
-    setTimeout(() => {
-      setClicked(false);
-    }, 4000);
-  };
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setRoleState((prev) => ({
+        prevIndex: prev.activeIndex,
+        activeIndex: (prev.activeIndex + 1) % ROLES.length,
+      }));
+    }, 2400);
+
+    return () => window.clearInterval(interval);
+  }, []);
 
   return (
-    <Container className="mx-auto w-full pt-10 md:max-w-2xl px-4 animate-in-up">
-      <section className="flex flex-col sm:flex-row items-center sm:items-stretch gap-6 ">
-        <div className="relative shrink-0">
+    <Container className="mx-auto w-full pt-14 md:max-w-2xl px-4 animate-in-up">
+      <section className="flex flex-col sm:flex-row items-center sm:items-stretch gap-6">
+        <div className="relative shrink-0 sm:ml-10 md:ml-0">
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <a
+                href="mailto:xnishidh.codes@gmail.com?subject=Hiring%20Inquiry"
+                aria-label="Hire me — send an email to xnishidh.codes@gmail.com"
+                className="group/hire absolute -top-6 -left-16 sm:-top-7 sm:-left-12 md:-left-14 lg:-left-18 z-20 flex flex-col items-center select-none text-[#71717a] hover:text-zinc-300 light:text-zinc-500 light:hover:text-zinc-800 transition-colors duration-200"
+              >
+                <span
+                  className={`${caveat.className} -rotate-12 text-base sm:text-lg font-bold tracking-wide leading-none whitespace-nowrap`}
+                >
+                  HIRE ME
+                </span>
+                <svg
+                  width="46"
+                  height="36"
+                  viewBox="0 0 64 52"
+                  fill="none"
+                  aria-hidden="true"
+                  className="-mt-0.5 translate-x-2 transition-transform duration-200 group-hover/hire:-translate-y-0.5"
+                >
+                  <path
+                    d="M 56 46 C 32 44, 18 30, 22 10"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M 14 18 L 22 8 L 30 18"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Available for hire — xnishidh.codes@gmail.com</p>
+            </TooltipContent>
+          </Tooltip>
+
           <Image
             className="rounded-full border-2 border-slate-100/10 size-25 hover:-translate-y-2 transition-transform duration-300"
             src="https://res.cloudinary.com/ddyqtrozr/image/upload/v1795612134/cropped_circle_image_zjtcfb.png"
@@ -41,28 +101,27 @@ export const Hero = () => {
             Nishidh Singh <span className="text-secondary">( xnishidh )</span>
           </h1>
 
-          <div className="mt-2 flex flex-wrap justify-center sm:justify-start items-center gap-2 text-secondary">
-            <span>Engineer</span>
-            <span>•</span>
-            <span>Tensors</span>
-            <span>•</span>
-
-            <div
-              className="group cursor-pointer"
-              onClick={() => {
-                handleClipBoard();
-                setClicked(true);
-              }}
+          <div className="relative mt-1.5 flex h-6 items-center justify-center sm:justify-start">
+            {prevIndex !== null && (
+              <span
+                key={`exit-${prevIndex}`}
+                aria-hidden="true"
+                className="animate-role-exit pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 flex items-center whitespace-nowrap text-sm sm:text-base text-secondary"
+              >
+                {ROLES[prevIndex]}
+              </span>
+            )}
+            <span
+              key={`enter-${activeIndex}`}
+              className={
+                prevIndex === null
+                  ? "whitespace-nowrap text-sm sm:text-base text-secondary"
+                  : "animate-role-enter whitespace-nowrap text-sm sm:text-base text-secondary"
+              }
+              aria-live="polite"
             >
-              <button className="flex items-center gap-1 break-all group-hover:text-slate-200 transition-colors duration-100">
-                xnishidh@gmail.com
-                {!clicked ? (
-                  <Clip className="size-4 rotate-y-180" />
-                ) : (
-                  <Tick className="size-4 text-green-500" />
-                )}
-              </button>
-            </div>
+              {ROLES[activeIndex]}
+            </span>
           </div>
         </div>
       </section>
@@ -82,18 +141,28 @@ export const Hero = () => {
         </Tooltip>
       </div>
 
-      <div>
-        <Socials />
+      <div className="mt-4 flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+        <a
+          href={contactLinks.bookCallUrl}
+          target={contactLinks.bookCallUrl.startsWith("http") ? "_blank" : undefined}
+          rel={contactLinks.bookCallUrl.startsWith("http") ? "noopener noreferrer" : undefined}
+          className="inline-flex items-center gap-2 rounded-[10px] bg-[#d4d4d4] px-3.5 py-2 text-sm font-medium text-[#111111] transition-all duration-150 hover:bg-[#e4e4e7] active:scale-[0.98] light:bg-zinc-900 light:text-white light:hover:bg-zinc-800"
+        >
+          <CalendarDays className="size-4 shrink-0" aria-hidden="true" />
+          <span>Book an intro call</span>
+        </a>
+
+        <a
+          href={contactLinks.sendEmailUrl}
+          className="inline-flex items-center gap-2 rounded-[10px] border border-white/10 bg-[#1f1f21] px-3.5 py-2 text-sm font-medium text-zinc-200 transition-all duration-150 hover:bg-[#2a2a2d] active:scale-[0.98] light:border-zinc-200 light:bg-zinc-100 light:text-zinc-900 light:hover:bg-zinc-200"
+        >
+          <Mail className="size-4 shrink-0" aria-hidden="true" />
+          <span>Send an email</span>
+        </a>
       </div>
 
-      <div className="absolute">
-        {clicked && (
-          <Notification
-            title="Copied"
-            visible
-            icon={<Tick className="text-green-400" />}
-          />
-        )}
+      <div className="mt-2">
+        <Socials />
       </div>
     </Container>
   );

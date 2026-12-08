@@ -45,6 +45,25 @@
     animation-timing-function: ease-out;
     animation-fill-mode: both;
   }
+
+  .animate-fade-in-blur {
+    animation: fadeInBlur 0.5s ease-out forwards;
+    animation-delay: 0.3s;
+    opacity: 0.4;
+    filter: blur(3px);
+  }
+
+  .animate-role-enter {
+    animation: roleEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+  }
+
+  .animate-role-exit {
+    animation: roleExit 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .text-secondary {
+    color: #909092;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -54,13 +73,19 @@
   }
 }
 
+[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #100f0f;
+}
+
+[data-theme="dark"] {
+  --background: #100f0f;
+  --foreground: #ededed;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-}
-
-.text-secondary {
-  @apply text-[#909092] dark:text-[#909092];
 }
 
 .font-hanken-grotesk {
@@ -116,13 +141,6 @@ body {
   }
 }
 
-.animate-fade-in-blur {
-  animation: fadeInBlur 0.5s ease-out forwards;
-  animation-delay: 0.3s;
-  opacity: 0.4;
-  filter: blur(3px);
-}
-
 @keyframes fade-in-up {
   from {
     opacity: 0;
@@ -132,5 +150,33 @@ body {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes roleEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes roleExit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+    filter: blur(8px);
   }
 }

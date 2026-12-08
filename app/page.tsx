@@ -1,9 +1,11 @@
 import { Hero } from "@/components/common/hero";
+import { GithubHeatmap } from "@/components/github/github-heatmap";
 import { Blogs } from "@/components/landing/blog/Blog";
 import { Experience } from "@/components/landing/work/Experience";
 import { OSS_Section } from "@/components/oss/OSS-Section";
 import { ProjectSection } from "@/components/projects/projectSection";
 import { siteUrl } from "@/config/site";
+import { fetchGitHubContributions } from "@/lib/github";
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -14,7 +16,7 @@ const personJsonLd = {
   authors: [{
     name: "Nishidh Singh",
     url: "https://github.com/nishidhx",
-    email: "xnishidh.codes@gmail.com",
+    email: "xnishidh.codes@imgmail.com",
     linkedin: "nishidh0singh04",
     twitter: "xnishidh",
     github: "nishidhx",
@@ -41,7 +43,13 @@ const personJsonLd = {
   ],
 };
 
-export default function Home() {
+export default async function Home() {
+  const initialContributions = await fetchGitHubContributions(
+    "nishidhx",
+    "last",
+    AbortSignal.timeout(4000),
+  );
+
   return (
     <div className="min-h-screen mx-auto max-w-2xl pt-10 scroll-smooth">
       <script
@@ -51,8 +59,9 @@ export default function Home() {
         }}
       />
       <Hero />
-      <Experience />
+      <GithubHeatmap username="nishidhx" initialData={initialContributions} />
       <OSS_Section />
+      <Experience />
       <Blogs />
       <ProjectSection />
     </div>
