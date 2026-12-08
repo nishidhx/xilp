@@ -120,7 +120,7 @@ export const GithubHeatmap = ({
   };
 
   return (
-    <Container className={cn("flex flex-col sm:items-start mt-10 max-w-2xl space-y-2", className)}>
+    <Container className={cn("flex flex-col sm:items-start mt-8 max-w-2xl space-y-2", className)}>
       <div className="w-full flex items-baseline justify-between gap-2 animate-in-up">
         <h1 className="text-lg light:text-black sm:text-xl font-bold">
           GitHub Contributions

@@ -53,14 +53,6 @@
     filter: blur(3px);
   }
 
-  .animate-role-enter {
-    animation: roleEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
-  }
-
-  .animate-role-exit {
-    animation: roleExit 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
   .text-secondary {
     color: #909092;
   }
@@ -137,7 +129,7 @@ body {
 
   100% {
     opacity: 1;
-    filter: blur(0px);
+    filter: none;
   }
 }
 
@@ -150,33 +142,5 @@ body {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes roleEnter {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-    filter: blur(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0px);
-  }
-}
-
-@keyframes roleExit {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0px);
-  }
-
-  to {
-    opacity: 0;
-    transform: translateY(-6px);
-    filter: blur(8px);
   }
 }

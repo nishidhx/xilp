@@ -23,20 +23,31 @@ const ROLES = [
 ] as const;
 
 export const Hero = () => {
-  const [{ activeIndex, prevIndex }, setRoleState] = useState<{
-    activeIndex: number;
-    prevIndex: number | null;
-  }>({ activeIndex: 0, prevIndex: null });
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [phase, setPhase] = useState<"visible" | "exiting" | "entering">("visible");
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setRoleState((prev) => ({
-        prevIndex: prev.activeIndex,
-        activeIndex: (prev.activeIndex + 1) % ROLES.length,
-      }));
-    }, 2400);
+    let exitTimer: number | undefined;
+    let enterTimer: number | undefined;
 
-    return () => window.clearInterval(interval);
+    const interval = window.setInterval(() => {
+      setPhase("exiting");
+
+      exitTimer = window.setTimeout(() => {
+        setRoleIndex((prev) => (prev + 1) % ROLES.length);
+        setPhase("entering");
+
+        enterTimer = window.setTimeout(() => {
+          setPhase("visible");
+        }, 30);
+      }, 280);
+    }, 2600);
+
+    return () => {
+      window.clearInterval(interval);
+      if (exitTimer !== undefined) window.clearTimeout(exitTimer);
+      if (enterTimer !== undefined) window.clearTimeout(enterTimer);
+    };
   }, []);
 
   return (
@@ -101,26 +112,26 @@ export const Hero = () => {
             Nishidh Singh <span className="text-secondary">( xnishidh )</span>
           </h1>
 
-          <div className="relative mt-1.5 flex h-6 items-center justify-center sm:justify-start">
-            {prevIndex !== null && (
-              <span
-                key={`exit-${prevIndex}`}
-                aria-hidden="true"
-                className="animate-role-exit pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 flex items-center whitespace-nowrap text-sm sm:text-base text-secondary"
-              >
-                {ROLES[prevIndex]}
-              </span>
-            )}
+          <div className="mt-1.5 flex h-6 items-center justify-center sm:justify-start">
             <span
-              key={`enter-${activeIndex}`}
-              className={
-                prevIndex === null
-                  ? "whitespace-nowrap text-sm sm:text-base text-secondary"
-                  : "animate-role-enter whitespace-nowrap text-sm sm:text-base text-secondary"
-              }
+              className="whitespace-nowrap text-sm sm:text-base text-secondary will-change-[opacity,filter,transform]"
+              style={{
+                opacity: phase === "visible" ? 1 : 0,
+                filter: phase === "visible" ? "blur(0px)" : "blur(8px)",
+                transform:
+                  phase === "exiting"
+                    ? "translateY(-5px)"
+                    : phase === "entering"
+                      ? "translateY(5px)"
+                      : "translateY(0px)",
+                transition:
+                  phase === "entering"
+                    ? "none"
+                    : "opacity 280ms ease, filter 280ms ease, transform 280ms cubic-bezier(0.16, 1, 0.3, 1)",
+              }}
               aria-live="polite"
             >
-              {ROLES[activeIndex]}
+              {ROLES[roleIndex]}
             </span>
           </div>
         </div>
@@ -146,7 +157,7 @@ export const Hero = () => {
           href={contactLinks.bookCallUrl}
           target={contactLinks.bookCallUrl.startsWith("http") ? "_blank" : undefined}
           rel={contactLinks.bookCallUrl.startsWith("http") ? "noopener noreferrer" : undefined}
-          className="inline-flex items-center gap-2 rounded-[10px] bg-[#d4d4d4] px-3.5 py-2 text-sm font-medium text-[#111111] transition-all duration-150 hover:bg-[#e4e4e7] active:scale-[0.98] light:bg-zinc-900 light:text-white light:hover:bg-zinc-800"
+          className="inline-flex items-center gap-2 rounded-[10px] bg-[#d4d4d4] px-3 py-1 text-sm font-medium text-[#111111] transition-all duration-150 hover:bg-[#e4e4e7] active:scale-[0.98] light:bg-zinc-900 light:text-white light:hover:bg-zinc-800"
         >
           <CalendarDays className="size-4 shrink-0" aria-hidden="true" />
           <span>Book an intro call</span>
@@ -154,7 +165,7 @@ export const Hero = () => {
 
         <a
           href={contactLinks.sendEmailUrl}
-          className="inline-flex items-center gap-2 rounded-[10px] border border-white/10 bg-[#1f1f21] px-3.5 py-2 text-sm font-medium text-zinc-200 transition-all duration-150 hover:bg-[#2a2a2d] active:scale-[0.98] light:border-zinc-200 light:bg-zinc-100 light:text-zinc-900 light:hover:bg-zinc-200"
+          className="inline-flex items-center gap-2 rounded-[10px] border border-white/10 bg-[#1f1f21] px-3 py-1 text-sm font-medium text-zinc-200 transition-all duration-150 hover:bg-[#2a2a2d] active:scale-[0.98] light:border-zinc-200 light:bg-zinc-100 light:text-zinc-900 light:hover:bg-zinc-200"
         >
           <Mail className="size-4 shrink-0" aria-hidden="true" />
           <span>Send an email</span>
