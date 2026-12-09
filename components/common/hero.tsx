@@ -8,6 +8,7 @@ import { Spotify } from "../personal/spotify";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../[ui]/tooltip";
 import { Socials } from "../personal/social-buttons";
 import { Container } from "./container";
+import CalCom from "../cal/cal-page";
 
 const caveat = Caveat({
   subsets: ["latin"],
@@ -153,16 +154,10 @@ export const Hero = () => {
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-        <a
-          href={contactLinks.bookCallUrl}
-          target={contactLinks.bookCallUrl.startsWith("http") ? "_blank" : undefined}
-          rel={contactLinks.bookCallUrl.startsWith("http") ? "noopener noreferrer" : undefined}
-          className="inline-flex items-center gap-2 rounded-[10px] bg-[#d4d4d4] px-3 py-1 text-sm font-medium text-[#111111] transition-all duration-150 hover:bg-[#e4e4e7] active:scale-[0.98] light:bg-zinc-900 light:text-white light:hover:bg-zinc-800"
-        >
-          <CalendarDays className="size-4 shrink-0" aria-hidden="true" />
-          <span>Book an intro call</span>
-        </a>
-
+       
+          
+          {/* <span>Book an intro call</span> */}
+          <CalCom />
         <a
           href={contactLinks.sendEmailUrl}
           className="inline-flex items-center gap-2 rounded-[10px] border border-white/10 bg-[#1f1f21] px-3 py-1 text-sm font-medium text-zinc-200 transition-all duration-150 hover:bg-[#2a2a2d] active:scale-[0.98] light:border-zinc-200 light:bg-zinc-100 light:text-zinc-900 light:hover:bg-zinc-200"
