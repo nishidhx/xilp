@@ -28,7 +28,7 @@ export const OSS_Section = () => {
           type="submit"
           className="border light:text-black border-slate-500/10 w-fit py-1 px-2 rounded-lg bg-slate-50/5 hover:bg-slate-50/10"
         >
-          <Link href={"https://www.github.com/nishidhx"}>Show all OSS Contributions</Link>
+          <Link href={"https://github.com/pulls/authored?q=is%3Apr+author%3A%40nishidhx"}>Show all OSS Contributions</Link>
         </button>
       </div>
     </Container>
