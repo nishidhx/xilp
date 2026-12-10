@@ -1,3 +1,4 @@
+import { FurloPet, kitten } from "furlo-pets";
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/contexts/ThemeProvider";
 import { Navigation } from "@/components/common/Navigation";
@@ -112,6 +113,8 @@ export default function RootLayout({
         </TooltipProvider>
         <Analytics />
         <SpeedInsights />
+
+<FurloPet pet={kitten} />
       </body>
     </html>
   );
