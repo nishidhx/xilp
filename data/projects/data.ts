@@ -106,13 +106,13 @@ export const projects = [
 
 export const ossContributions: OSSContainerProps[] = [
   {
-    pullRequestLink: "https://github.com/sliced-potato/BLT/pull/248",
+    pullRequestLink: "https://git.owaspblt.org/BLT/pull/248",
     IssueId: "#263",
     domain: ["Python", "Formatting", "Testing"],
     organization: "OWASP BLT",
     date: "2026-10-05",
     Issue: "Contributor table header misaligned with usernames shorter than 4 characters.",
-    solution: "Adjusted user_width to account for the 'User' header and added a test to verify column alignment. All tests pass."
+    solution: "Adjusted user_width, wrote a function test_format_contributor_blocks_aligns_short_usernames to validate and verify column alignment. All tests pass."
   },
   {
     pullRequestLink: "https://github.com/numpy/numpy/pull/31626",
