@@ -114,7 +114,7 @@ export default function RootLayout({
         <Analytics />
         <SpeedInsights />
 
-<FurloPet pet={kitten} />
+        <FurloPet pet={kitten} wander={true} size={0.5}/>
       </body>
     </html>
   );
