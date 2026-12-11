@@ -144,3 +144,25 @@ body {
     transform: translateY(0);
   }
 }
+
+@keyframes spark-ray {
+  0% {
+    stroke-dasharray: 0 14;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  45% {
+    stroke-dasharray: 14 14;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dasharray: 0 14;
+    stroke-dashoffset: -14;
+    opacity: 0;
+  }
+}
+
+.animate-spark-ray {
+  animation: spark-ray 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

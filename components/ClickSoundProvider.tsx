@@ -14,7 +14,8 @@ export default function ClickSoundProvider() {
       if (
         target.closest("button") ||
         target.closest("a") ||
-        target.closest('[role="button"]')
+        target.closest('[role="button"]') ||
+        target.closest('div')
       ) {
         audio.currentTime = 0;
         audio.play().catch(() => {});

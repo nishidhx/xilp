@@ -13,6 +13,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { siteUrl } from "@/config/site";
 import { DashedGridBackground } from "@/components/common/dashed-grid-background";
+import ClickRipple from "@/components/burstClick";
 
 export const metadata: Metadata = {
   title: "Nishidh Singh | NumPy Contributor & Software Engineer",
@@ -94,6 +95,7 @@ export default function RootLayout({
         <meta name="robots" content="index, follow" />
       </head>
       <body className={`font-hanken-grotesk  antialiased no-scrollbar`}>
+        <ClickRipple />
         <ClickSoundProvider />
         <TooltipProvider>
           <ThemeProvider>
