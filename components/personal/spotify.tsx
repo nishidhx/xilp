@@ -36,9 +36,9 @@ export const Spotify = () => {
       {isHovered ? (
         <PlayButton className="text-xs" iconSize="4" mute={!mute} />
       ) : (
-        <p className="text-xs text-secondary">Ganga Ke Kinaare</p>
+        <p className="text-xs text-secondary">Rituals 🐼</p>
       )}
-      <audio src="https://raw.githubusercontent.com/nishidhx/xilp/refs/heads/master/public/audio/GKK.mp3" itemType="" muted ref={musicRef}></audio>
+      <audio src="https://raw.githubusercontent.com/nishidhx/xilp/refs/heads/master/public/audio/rituals.mp3" itemType="" muted ref={musicRef}></audio>
     </div>
   );
 };
