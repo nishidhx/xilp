@@ -24,7 +24,7 @@ export const Spotify = () => {
       onClick={playMusic}
       onMouseOver={() => setisHovered(true)}
       onMouseOut={() => setisHovered(false)}
-      className="w-36.25 gap-2 sm:mt-0 border border-slate-500/10 py-1 cursor-pointer rounded-md bg-slate-50/5 hover:bg-slate-50/10 transition-colors duration-100 flex items-center px-1"
+      className="w-max gap-2 sm:mt-0 border border-slate-500/10 py-1 cursor-pointer rounded-md bg-slate-50/5 hover:bg-slate-50/10 transition-colors duration-100 flex items-center px-1"
     >
       <Image
         src={"https://raw.githubusercontent.com/nishidhx/xilp/refs/heads/master/public/icons/music.png"}
